@@ -1,0 +1,22 @@
+# Environment variables
+.env
+**/.env
+
+# Logs
+*.log
+logs/
+*/logs/
+
+# OS files
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+__pycache__/
+
+# Agent knowledge
+.agent_knowledge
+.knowledge_db
+.memory_db

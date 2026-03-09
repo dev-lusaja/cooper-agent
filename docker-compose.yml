@@ -1,0 +1,35 @@
+services:
+  agent:
+    build: .
+    container_name: cooper_agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - cooper-ai-network
+
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - cooper-ai-network
+
+networks:
+  cooper-ai-network:
+    name: cooper-ai-network
+    external: false
+
+volumes:
+  ollama-data:
